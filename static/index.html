@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="아삭농원 콩나물·숙주 산지직송. 가정용부터 급식·식당 대량주문, 입찰 공고 관리.">
+<title>아삭농원 콩나물·숙주</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1811);--ink:light-dark(#14241a,#eef3e8);--muted:light-dark(#4b5c50,#a9b8ac);--pale:light-dark(#f1f6ea,#16251b);--line:light-dark(#d8e3d0,#2a3d30);--g:#1f5132;--gt:light-dark(#1f5132,#8fd3a2);--y:#f2c230;--card:light-dark(#fff,#132017)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,input,select,textarea{font:inherit;font-size:16px}
+[hidden]{display:none !important}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:700}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{background:var(--g);color:#fff}.btn.y{background:var(--y);color:#1b2a10}.btn.ghost{background:transparent;color:var(--gt);border:1.5px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+header .logo{font-family:"Do Hyeon";font-size:26px;display:flex;gap:8px;align-items:center;color:#fff;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:4px;flex-wrap:wrap}header nav a{color:#e9f3e3;text-decoration:none;padding:10px 10px;border-radius:10px;font-size:15px}header nav a:hover{background:#ffffff1f}
+.cartbtn{background:var(--y);color:#1b2a10;display:flex;gap:6px;align-items:center}
+.cartbtn b{background:#1f5132;color:#fff;border-radius:99px;padding:0 8px;font-size:13px;line-height:22px}
+.hero{background:var(--g);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;padding-top:clamp(16px,3vw,40px)}
+.hero .fig{min-height:360px;position:relative}.hero .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{font-size:clamp(38px,5.6vw,60px)}.hero h1 span{color:var(--y)}
+.hero p{color:#dcebd5;max-width:34em;font-size:17px}
+.hero ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px}.hero li{display:flex;gap:10px;align-items:center;color:#f3f8ef}.hero li i{width:10px;height:10px;border-radius:50%;background:var(--y);flex:none}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}.hero .ghost{color:#fff;border-color:#ffffff55}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.tabs button{background:var(--pale);color:var(--ink);font-weight:500}.tabs button[aria-pressed=true]{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{background:var(--pale);height:150px;display:grid;place-items:center;position:relative}.card .pic svg{width:150px;height:130px}
+.tag{position:absolute;top:12px;left:12px;background:var(--y);color:#1b2a10;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}.card h3{font-size:23px}.card p{margin:0;color:var(--muted);font-size:15px}
+.price{font-size:22px;font-weight:700;white-space:nowrap;margin-top:auto}.price small{font-size:14px;color:var(--muted);font-weight:400}
+.qty{display:flex;align-items:center;gap:6px}.qty button{min-width:44px;padding:0;background:var(--pale);color:var(--ink)}.qty span{min-width:28px;text-align:center;font-weight:700}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.tips{background:var(--pale)}.tipg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-top:20px}
+.tipg div{border-top:3px solid var(--y);padding-top:12px}.tipg h3{font-size:22px;margin-bottom:6px}.tipg p{margin:0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}td.n{text-align:right;white-space:nowrap}
+.empty{padding:22px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:var(--pale);color:var(--gt);white-space:nowrap}
+a.pill{text-decoration:none}
+#admin,#bids{display:none}#admin.on,#bids.on{display:block}.dd{font-weight:700;white-space:nowrap}.dd.hot{color:#d0342c}
+.adm{display:grid;gap:26px}.aibox{background:var(--pale);border-radius:16px;padding:18px;white-space:pre-wrap}
+.meta{color:var(--muted);margin:8px 0 0}
+.loginbox{max-width:440px}
+.kw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kw input{max-width:420px;flex:1}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.scrim{position:fixed;inset:0;background:#0008;z-index:40;display:none}.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}.drawer .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawer .bd{overflow:auto;padding:18px;flex:1}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+form{display:grid;gap:12px;margin-top:18px}label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input,select,textarea{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;min-height:44px}
+.sum{display:grid;gap:4px;padding:14px;background:var(--pale);border-radius:12px;margin-top:12px}.sum div{display:flex;justify-content:space-between}
+.ok{background:#e4f4dc;color:#1f5132;padding:14px;border-radius:12px}:root[data-theme=dark] .ok{background:#1c3a24;color:#d5f0cc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{background:#1c3a24;color:#d5f0cc}}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--y);color:#1b2a10;border-radius:99px;min-height:56px;padding:0 20px 0 10px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px #0004}
+.fab svg{width:40px;height:40px}
+.chat{position:fixed;right:18px;bottom:18px;z-index:35;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100vh - 100px));background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px #0005;display:none;flex-direction:column;overflow:hidden}
+.chat.on{display:flex}
+.chat .hd{background:var(--g);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}.chat .hd b{font-family:"Do Hyeon";font-size:22px;font-weight:400}.chat .hd small{display:block;color:#cfe3c8;font-size:13px}
+.chat .hd button{margin-left:auto;background:#ffffff22;color:#fff;padding:0 14px}
+.log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;font-size:15px}.m.b{background:var(--pale);align-self:flex-start;border-top-left-radius:4px}.m.u{background:var(--g);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.m.sys{align-self:center;font-size:13px;color:var(--muted);background:none;padding:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px}.chips button{flex:none;background:var(--pale);color:var(--ink);font-weight:500;font-size:14px;min-height:38px;border-radius:99px;padding:0 12px}
+.chat form{display:flex;gap:8px;margin:0;padding:10px;border-top:1px solid var(--line)}.chat form input{flex:1}
+footer{background:var(--g);color:#cfe3c8;font-size:14px}footer b{color:#fff}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .fig{min-height:280px;order:-1}}
+@media(max-width:600px){.hero{padding-bottom:28px}.hero .fig{min-height:150px}.hero .acts{margin-bottom:8px}header nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-inline-end:16px}header nav a{flex:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted)}.stack td:empty{display:none}.chat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@keyframes sway{50%{transform:rotate(1.6deg)}}.sway{transform-origin:240px 300px;animation:sway 5s ease-in-out infinite}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="kong" viewBox="0 0 60 120"><path d="M30 118 C26 90 36 60 30 26" stroke="#f7f4e6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 118 C26 90 36 60 30 26" stroke="#d9d2b0" stroke-width="1.2" fill="none" transform="translate(1.5 0)"/><ellipse cx="30" cy="20" rx="13" ry="10" fill="#f2c230"/><ellipse cx="26" cy="17" rx="5" ry="3" fill="#fbe58f"/><path d="M30 10 v20" stroke="#c9981a" stroke-width="1.4"/></symbol>
+  <symbol id="sukju" viewBox="0 0 60 120"><path d="M30 118 C28 92 33 64 30 34" stroke="#f9f8ef" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="29" rx="7" ry="6" fill="#9cc45a"/><path d="M30 26 q-8 -10 -14 -6 M30 26 q8 -10 14 -6" stroke="#6f9e34" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<header>
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 60 120"><use href="#kong"/></svg>아삭농원</a>
+  <nav aria-label="주요 메뉴"><a href="#shop">상품</a><a href="#tips">보관·요리</a><a href="#mine">주문조회</a><a href="#bids">입찰정보</a><a href="#admin" id="admLink">관리자</a></nav>
+  <button class="cartbtn" id="openCart" type="button">장바구니 <b id="cartN">0</b></button>
+</header>
+
+<section class="band hero" id="top">
+  <div>
+    <h1>오늘 새벽 시루에서 뽑은<br><span>콩나물·숙주</span>를 문 앞까지</h1>
+    <p>국산 콩으로 물만 주어 키운 콩나물과 녹두 숙주를 매일 아침 수확해 바로 보냅니다. 가정용 소포장부터 식당·급식용 4kg 박스까지.</p>
+    <ul><li><i></i>오후 2시 전 주문은 당일 출고</li><li><i></i>3만 원 이상 무료배송</li><li><i></i>상담원 아삭이가 주문·보관·대량주문을 받습니다</li></ul>
+    <div class="acts"><a class="btn y" href="#shop">지금 장보기</a><button class="btn ghost" id="heroChat" type="button">아삭이에게 물어보기</button></div>
+  </div>
+  <div class="fig"><svg id="pot" viewBox="0 0 480 360" role="img" aria-label="질그릇 시루에 빼곡히 자란 콩나물"></svg></div>
+</section>
+
+<section class="band" id="shop"><div class="wrap">
+  <h2>매일 수확하는 상품</h2>
+  <div class="tabs" role="group" aria-label="상품 분류"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="home">가정용</button><button type="button" data-f="biz">업소용</button><button type="button" data-f="set">세트</button></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">상품명·가격·배송 조건은 예시 데이터입니다. 실제 판매 정보로 바꿔 쓰세요.</p>
+</div></section>
+
+<section class="band tips" id="tips"><div class="wrap">
+  <h2>아삭함을 오래 지키는 법</h2>
+  <div class="tipg">
+    <div><h3>받자마자 냉장</h3><p>봉지째 0~4℃ 냉장고 채소칸에. 콩나물은 3~4일, 숙주는 2~3일 안에 드시는 게 가장 맛있어요.</p></div>
+    <div><h3>물에 담가 보관</h3><p>밀폐용기에 찬물을 붓고 잠기게 두면 하루 이틀 더 싱싱해요. 물은 매일 갈아 주세요.</p></div>
+    <div><h3>콩나물은 뚜껑 규칙</h3><p>삶을 때 처음부터 뚜껑을 덮거나, 열고 시작했다면 끝까지 열어 두면 비린내가 덜 납니다.</p></div>
+    <div><h3>숙주는 짧게</h3><p>끓는 물에 30초~1분이면 충분해요. 볶음은 센 불에 마지막에 넣어 숨만 죽이세요.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="mine"><div class="wrap">
+  <div class="row"><h2>내 주문</h2><button class="btn ghost" id="reloadMine" type="button">새로고침</button></div>
+  <form id="mineForm" class="row" style="justify-content:flex-start">
+    <label>연락처로 조회<input id="minePhone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel"></label>
+    <button class="btn ghost" type="submit">조회</button>
+  </form>
+  <div id="mineBox" style="margin-top:16px"></div>
+</div></section>
+
+<section class="band" id="admin"><div class="wrap adm">
+  <form class="loginbox" id="adminLogin">
+    <h2>고객관리 (관리자)</h2>
+    <p class="meta">주문과 문의를 보려면 관리자 비밀번호가 필요해요.</p>
+    <label>비밀번호<input id="adminPw" type="password" autocomplete="current-password" required></label>
+    <button class="btn y" type="submit">들어가기</button>
+    <p id="adminLoginMsg" class="meta" aria-live="polite"></p>
+  </form>
+  <div id="adminApp" hidden>
+    <div class="row"><h2>고객관리 (관리자)</h2><div class="row" style="justify-content:flex-end"><button class="btn y" id="aiSum" type="button">AI로 오늘 문의·주문 정리</button><button class="btn ghost" id="adminOut" type="button">로그아웃</button></div></div>
+    <div id="aiOut" class="aibox" hidden></div>
+    <div><h3 style="font-size:24px;margin-bottom:10px">주문</h3><div id="admOrders"></div></div>
+    <div><h3 style="font-size:24px;margin-bottom:10px">상담·문의 (아삭이가 접수)</h3><div id="admInq"></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="bids"><div class="wrap adm">
+  <form class="loginbox" id="bidLogin">
+    <h2>콩나물·숙주 입찰 정보</h2>
+    <p class="meta">수집된 공고와 상태는 관리자만 볼 수 있어요.</p>
+    <label>비밀번호<input id="bidPw" type="password" autocomplete="current-password" required></label>
+    <button class="btn y" type="submit">들어가기</button>
+    <p id="bidLoginMsg" class="meta" aria-live="polite"></p>
+  </form>
+  <div id="bidApp" hidden>
+    <div class="row"><div><h2>콩나물·숙주 입찰 정보</h2><p class="meta">학교급식·관공서·군납 공고를 모아 마감일 순으로 관리합니다. 자동 수집은 같은 공고번호의 내용을 갱신하고, 상태(검토·참여·포기·낙찰·유찰)는 유지합니다.</p></div><button class="btn ghost" id="bidOut" type="button">로그아웃</button></div>
+    <p id="collectLine" class="meta">수집 기록을 불러오는 중…</p>
+    <div class="row" style="justify-content:flex-start;gap:8px">
+      <a class="pill" href="https://www.g2b.go.kr">나라장터 바로가기</a><a class="pill" href="https://www.eat.co.kr">eaT 학교급식 전자조달</a><a class="pill" href="https://www.data.go.kr">공공데이터포털(입찰공고 API)</a>
+    </div>
+    <div class="kw" id="kwBox">
+      <span class="pill">콩나물</span><span class="pill">숙주</span><span class="pill">나물</span>
+      <input id="extraKw" aria-label="추가 검색어" placeholder="추가 검색어. 쉼표로 구분 (예: 식자재, 농산물, 학교급식)">
+      <button class="btn" id="saveKw" type="button">검색어 저장</button>
+      <span id="kwMsg" class="meta" aria-live="polite"></span>
+    </div>
+    <div id="aiBid" hidden>
+      <label>공고문 붙여넣기 (제목·본문·물품내역 아무거나)<textarea id="bidIn" rows="6" placeholder="예) [○○초등학교] 2027년 1학기 학교급식 농산물(콩나물 외) 구매 입찰 공고 ... 입찰마감 2027.01.08 10:00 ..."></textarea></label>
+      <div class="row" style="justify-content:flex-start"><button class="btn y" id="bidParse" type="button">AI로 정리해 저장</button><span id="bidMsg" class="meta" aria-live="polite"></span></div>
+    </div>
+    <p id="noAiBid" class="meta" hidden>AI 키가 없어 공고문은 아래 항목으로 직접 저장합니다.</p>
+    <form id="bidForm">
+      <h3 style="font-size:24px">직접 입력</h3>
+      <div class="formgrid">
+        <label>공고명<input id="bTitle" required></label>
+        <label>발주기관<input id="bOrg"></label>
+        <label>품목<input id="bItem" placeholder="콩나물, 숙주"></label>
+        <label>수량<input id="bQty" placeholder="500kg"></label>
+        <label>마감<input id="bDeadline" type="datetime-local"></label>
+        <label>추정가격<input id="bPrice" placeholder="8500000"></label>
+        <label>지역<input id="bRegion"></label>
+        <label>공고 링크<input id="bLink" placeholder="https://"></label>
+        <label>공고번호<input id="bNo" placeholder="없으면 자동으로 만듭니다"></label>
+        <label>납품<input id="bDelivery"></label>
+      </div>
+      <label>메모<textarea id="bNote" rows="2"></textarea></label>
+      <div class="row" style="justify-content:flex-start"><button class="btn y" type="submit">직접 저장</button><span id="bidFormMsg" class="meta" aria-live="polite"></span></div>
+    </form>
+    <div class="row">
+      <div class="tabs" id="bidTabs" style="margin:0">
+        <button type="button" data-s="open" aria-pressed="true">진행 중</button>
+        <button type="button" data-s="검토">검토</button>
+        <button type="button" data-s="참여">참여</button>
+        <button type="button" data-s="포기">포기</button>
+        <button type="button" data-s="낙찰">낙찰</button>
+        <button type="button" data-s="유찰">유찰</button>
+        <button type="button" data-s="all">전체</button>
+      </div>
+      <input id="bidQ" placeholder="기관·품목 검색" aria-label="입찰 검색" style="max-width:260px">
+      <button class="btn ghost" id="reloadBids" type="button">새로고침</button>
+    </div>
+    <div id="bidList"></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap row"><div><b>아삭농원</b> · 콩나물·숙주 산지직송 (예시 상호)</div><div>고객센터는 오른쪽 아래 아삭이 상담으로 연결됩니다</div></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="장바구니">
+  <div class="hd"><h3 style="font-size:26px">장바구니</h3><button class="btn ghost" id="closeCart" type="button">닫기</button></div>
+  <div class="bd" id="cartBody"></div>
+</aside>
+
+<button class="fab" id="fab" type="button" aria-label="상담 열기"><svg viewBox="0 0 60 120"><use href="#kong"/></svg>상담하기</button>
+<div class="chat" id="chat" role="dialog" aria-label="상담원 아삭이">
+  <div class="hd"><svg width="34" height="40" viewBox="0 0 60 120"><use href="#kong"/></svg><div><b>아삭이</b><small id="chatRole">상담원 · 주문·보관·대량주문</small></div><button id="closeChat" type="button">닫기</button></div>
+  <div class="log" id="log"></div>
+  <div class="chips" id="chips"></div>
+  <form id="chatForm"><input id="chatIn" placeholder="궁금한 걸 적어 주세요" autocomplete="off" aria-label="메시지"><button class="btn" type="submit">보내기</button></form>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

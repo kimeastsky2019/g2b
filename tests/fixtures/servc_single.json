@@ -1,0 +1,21 @@
+{
+  "response": {
+    "header": {"resultCode": "00", "resultMsg": "정상"},
+    "body": {
+      "items": {
+        "bidNtceNo": "20261234567",
+        "bidNtceOrd": "00",
+        "bidNtceNm": "학교급식 나물류 공급 용역",
+        "dminsttNm": "서울특별시교육청",
+        "ntceInsttNm": "서울특별시교육청",
+        "bidClseDt": "202701151000",
+        "presmptPrce": "",
+        "asignBdgtAmt": "5000000",
+        "prtcptLmtRgnNm": "서울특별시"
+      },
+      "numOfRows": 10,
+      "pageNo": 1,
+      "totalCount": "1"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=아삭농원 나라장터 입찰 수집 타이머
+
+[Timer]
+OnCalendar=*-*-* 06,12,18:00:00
+Persistent=true
+Unit=kss-collect.service
+
+[Install]
+WantedBy=timers.target

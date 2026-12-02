@@ -1,0 +1,15 @@
+[Unit]
+Description=아삭농원 나라장터 입찰 수집
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=kss
+Group=kss
+WorkingDirectory=/opt/kss
+EnvironmentFile=/etc/kss.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/kss/.venv/bin/python -m app.collect
+NoNewPrivileges=true
+PrivateTmp=true

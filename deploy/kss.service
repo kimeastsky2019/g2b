@@ -1,0 +1,18 @@
+[Unit]
+Description=아삭농원 콩나물·숙주 (kss)
+After=network.target
+
+[Service]
+Type=simple
+User=kss
+Group=kss
+WorkingDirectory=/opt/kss
+EnvironmentFile=/etc/kss.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/kss/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8870
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
