@@ -1,0 +1,65 @@
+{
+  "response": {
+    "header": {"resultCode": "00", "resultMsg": "정상"},
+    "body": {
+      "items": [
+        {
+          "bidNtceNo": "R26BK01551394",
+          "bidNtceOrd": "000",
+          "bidNtceNm": "2027년 1학기 학교급식 농산물(콩나물) 구매 입찰공고",
+          "ntceInsttNm": "경기도 용인교육지원청",
+          "dminsttNm": "용인초등학교",
+          "bidNtceDt": "2026-12-01 09:00:00",
+          "bidClseDt": "2027-01-08 10:00:00",
+          "opengDt": "2027-01-08 11:00:00",
+          "presmptPrce": "8500000",
+          "asignBdgtAmt": "9350000",
+          "prtcptLmtRgnNm": "경기도",
+          "bidNtceDtlUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01551394&bidPbancOrd=000",
+          "dtilPrdctClsfcNoNm": "콩나물",
+          "prdctQty": "500",
+          "prdctUnit": "kg",
+          "dlvrPlce": "용인초등학교 급식실",
+          "dlvrTmlmtDt": "2027-02-28 18:00:00",
+          "bidMethdNm": "전자입찰",
+          "cntrctCnclsMthdNm": "제한경쟁"
+        },
+        {
+          "bidNtceNo": "R26BK01551394",
+          "bidNtceOrd": "001",
+          "bidNtceNm": "2027년 1학기 학교급식 농산물(콩나물) 구매 재공고",
+          "ntceInsttNm": "경기도 용인교육지원청",
+          "dminsttNm": "용인초등학교",
+          "bidNtceDt": "2026-12-03 09:00:00",
+          "bidClseDt": "2027-01-12 10:00:00",
+          "presmptPrce": "8700000",
+          "asignBdgtAmt": "9570000",
+          "prtcptLmtRgnNm": "경기도",
+          "bidNtceDtlUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01551394&bidPbancOrd=001",
+          "dtilPrdctClsfcNoNm": "콩나물",
+          "prdctQty": "520",
+          "prdctUnit": "kg",
+          "dlvrPlce": "용인초등학교 급식실",
+          "dlvrTmlmtDt": "2027-02-28 18:00"
+        },
+        {
+          "bidNtceNo": "R26BK01552001",
+          "bidNtceOrd": "000",
+          "bidNtceNm": "병영 식자재 숙주 납품",
+          "ntceInsttNm": "국방부",
+          "dminsttNm": "육군 제0보급대",
+          "bidClseDt": "2027-01-05 15:00:00",
+          "presmptPrce": "12000000",
+          "prtcptLmtRgnNm": "강원도",
+          "dtilPrdctClsfcNoNm": "숙주",
+          "prdctQty": "800",
+          "prdctUnit": "kg",
+          "dlvrPlce": "부대 급식창고"
+        }
+      ],
+      "numOfRows": 100,
+      "pageNo": 1,
+      "totalCount": 3
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "response": {
+    "header": {"resultCode": "00", "resultMsg": "정상"},
+    "body": {
+      "items": {
+        "item": [
+          {
+            "bidNtceNo": "R26BK01000001",
+            "bidNtceOrd": "000",
+            "bidNtceNm": "녹두 나물 구매",
+            "dminsttNm": "한빛중학교",
+            "ntceInsttNm": "한빛중학교",
+            "bidClseDt": "2027-03-01 10:00:00",
+            "presmptPrce": "1500000"
+          },
+          {
+            "bidNtceNo": "R26BK01000002",
+            "bidNtceOrd": "000",
+            "bidNtceNm": "급식 농산물 납품",
+            "dminsttNm": "푸른초등학교",
+            "presmptPrce": "3000000"
+          }
+        ]
+      },
+      "totalCount": 2
+    }
+  }
+}
